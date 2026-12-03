@@ -72,12 +72,14 @@ enum Dia01 {
             mostCommon[position] = num
         }
 
-        /// opcao com Ordenação -> menores numeros
-        var dictSorted = dict.sorted { $0.value < $1.value }
-        var leastCommon = dictSorted.prefix(3).map { $0.key }
-
         print("Números mais comuns: \(mostCommon[0]), \(mostCommon[1]), \(mostCommon[2])")
         print("Multiplicação: \(mostCommon.reduce(1) {$0 * $1})")
+        
+        //MARK: -  Parte 2
+        
+        /// opcao com Ordenação -> menores numeros
+        let dictSorted = dict.sorted { $0.value < $1.value }
+        let leastCommon = dictSorted.prefix(3).map { $0.key }
 
         print("Números menos comuns: \(leastCommon[0]), \(leastCommon[1]), \(leastCommon[2])")
         print("Multiplicação: \(leastCommon.reduce(1) {$0 * $1})")
