@@ -12,9 +12,10 @@ let dias: [String: () -> Void] = [
     "02": Dia02.run,
     "03": Dia03.run,
     "04": Dia04.run,
+    "05": Dia05.run,
 ]
 
-let escolhido = "04"
+let escolhido = "05"
 
 guard let rodar = dias[escolhido] else {
     print("Dia \(escolhido) não existe. Opções: \(dias.keys.sorted().joined(separator: ", "))")
