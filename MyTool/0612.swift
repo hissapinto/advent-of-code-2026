@@ -10,7 +10,7 @@ import Foundation
 enum Dia06 {
     
     static func run() {
-        //        let teste = ["7-8", "6-9,8", "1-4,6", "5-7,6,2", "9-2,4", "3-1", "8-3"]
+//        let teste = ["7-8", "6-9,8", "1-4,6", "5-7,6,2", "9-2,4", "3-1", "8-3"]
         let input: [String] = [
             "790-1431,534", "717-1619,1630", "1600-1307,351", "456-717,388", "1392-1442,1130", "368-46", "740-1519", "1069-1188",
             "237-547,864", "591-347,1311", "1638-1524", "1235-1067,234,1194", "46-627", "169-1099,1625", "51-1162,607,1268", "400-272,1323",
@@ -266,22 +266,117 @@ enum Dia06 {
         }
         
         var nosTotais: [Int:Set<Int>] = preencheDict(linhas: input) // guarda [no: [nos]]
-        var nosCandidatos = Set(nosTotais.keys) // guarda só os nós
-        
-        var i = 0
-        print("antes do for| nos: \(nosCandidatos.count)")
-        while nosCandidatos.count > 1 {
-            nosCandidatos = eliminaNos(nos: nosTotais, candidatos: nosCandidatos)
-            if nosCandidatos.count == 1 { break }
-            nosTotais = acrescentaGrau(nos: nosTotais)
-            print("\n\ni: \(i) | nos: \(nosCandidatos.count)")
-            i += 1
-        }
-        
-        print(nosCandidatos)
+//        var nosCandidatos = Set(nosTotais.keys) // guarda só os nós
+//        
+//        var i = 0
+//        print("antes do for| nos: \(nosCandidatos.count)")
+//        while nosCandidatos.count > 1 {
+//            nosCandidatos = eliminaNos(nos: nosTotais, candidatos: nosCandidatos)
+//            if nosCandidatos.count == 1 { break }
+//            nosTotais = acrescentaGrau(nos: nosTotais)
+//            print("\n\ni: \(i) | nos: \(nosCandidatos.count)")
+//            i += 1
+//        }
+//        
+//        print(nosCandidatos)
         
         //MARK: - Parte 2
         
+        // reseta nos totais
+        nosTotais = preencheDict(linhas: input)
         
+        func BFS(nos: [Int:Set<Int>], inicio: Int, fim: Int) -> Int {
+            var nosVisitados = [Int:Int]() //key - nos visitados | value - distancia
+            nosVisitados[inicio] = 0
+            
+            var fila: [Int] = []
+            fila.append(inicio)
+            var i = 0
+            
+            var busca = inicio
+            
+            while busca != fim && i < fila.count {
+                let no = fila[i]; //print("no: \(no)")
+                i += 1; //print("i: \(i)")
+                busca = no
+                
+                if no == fim { return nosVisitados[no, default: 0] }
+                
+                let nosFilhos = nos[no] ?? []; //print("nosFilhos: \(nosFilhos)")
+                for n in nosFilhos {
+                    if nosVisitados[n] == nil {
+                        fila.append(n)
+                    }
+                }
+                
+                for n in nosFilhos {
+                    if nosVisitados[n] == nil {
+                        nosVisitados[n] = nosVisitados[no, default: 0] + 1
+                    }
+                }
+            }
+            
+            return -1
+        }
+        
+        func retornaNosPontas(nos: [Int:Set<Int>]) -> [Int] {
+            var menorGrau = 100
+            var pontas:[Int] = []
+            
+            // Acha o menor grau
+            for value in nos.values {
+                if value.count < menorGrau { menorGrau = value.count }
+            }
+            
+            // inclui ponta
+            for (key, value) in nos {
+                if value.count == menorGrau { pontas.append(key) }
+            }
+            
+            return pontas
+        }
+        
+        print("Distancia de 1 para 2026: \(BFS(nos: nosTotais, inicio: 1, fim: 2026))")
+        print("Distancia de 2 para 2026: \(BFS(nos: nosTotais, inicio: 2, fim: 2026))")
+        print("Distancia de 3 para 2026: \(BFS(nos: nosTotais, inicio: 3, fim: 2026))")
+        
+        let pontas = retornaNosPontas(nos: nosTotais)
+        
+        print("\n")
+        for n in pontas {
+            print("Distancia de \(n) para 2026: \(BFS(nos: nosTotais, inicio: n, fim: 2026))")
+        }
+        print("\n")
+        for n in pontas {
+            print("Distancia de \(n) para 1060: \(BFS(nos: nosTotais, inicio: n, fim: 1060))")
+        }
+        print("\n")
+        for n in pontas {
+            print("Distancia de \(n) para 382: \(BFS(nos: nosTotais, inicio: n, fim: 382))")
+        }
+        print("\n")
+        for n in pontas {
+            print("Distancia de \(n) para 623: \(BFS(nos: nosTotais, inicio: n, fim: 623))")
+        }
+        print("\n")
+        for n in pontas {
+            print("Distancia de \(n) para 934: \(BFS(nos: nosTotais, inicio: n, fim: 934))")
+        }
+        print("\n")
+        for n in pontas {
+            print("Distancia de \(n) para 1: \(BFS(nos: nosTotais, inicio: n, fim: 1))")
+        }
+        print("\n")
+        for n in pontas {
+            print("Distancia de \(n) para 2: \(BFS(nos: nosTotais, inicio: n, fim: 2))")
+        }
+        print("\n")
+        for n in pontas {
+            print("Distancia de \(n) para 3: \(BFS(nos: nosTotais, inicio: n, fim: 3))")
+        }
+        
+        //The light with ID 1 goes at coordinates 47,30.
+        //The light with ID 2 goes at coordinates 29,59.
+        //The light with ID 3 goes at coordinates 56,35.
     }
 }
