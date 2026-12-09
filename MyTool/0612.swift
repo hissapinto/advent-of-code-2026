@@ -378,5 +378,7 @@ enum Dia06 {
         //The light with ID 1 goes at coordinates 47,30.
         //The light with ID 2 goes at coordinates 29,59.
         //The light with ID 3 goes at coordinates 56,35.
+        
+        //Resp = 41,37
     }
 }
